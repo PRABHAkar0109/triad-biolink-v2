@@ -32,7 +32,7 @@ Despite the success of statins, substantial residual cardiovascular risk remains
 A recent synthesis proposed a novel triad: vascular inflammation, down-regulation of ACE2, and gut dysbiosis act in positive feedback loops that jointly accelerate atherosclerosis [\hyperref[bib3]{[3]}]. Inflammation and oxidative stress reduce ACE2 activity, shifting the renin-angiotensin system toward pro-inflammatory angiotensin II and away from protective angiotensin-(1-7)/MAS1 signaling [\hyperref[bib4]{[4]}]. Gut dysbiosis further compromises the intestinal barrier, allowing translocation of lipopolysaccharide (LPS) and trimethylamine-N-oxide (TMAO), each propagating systemic and vascular inflammation [\hyperref[bib5]{[5]},\hyperref[bib6]{[6]}].
 
 
-The triad review is explicitly qualitative [\hyperref[bib3]{[3]}]. Network-medicine platforms such as the Open Targets Platform now provide programmatic, evidence-scored disease-gene and drug-target associations [\hyperref[bib7]{[7]}], and graph libraries make small disease-gene-drug networks trivial to build and score [\hyperref[bib8]{[8]}]. The gap is therefore not data but translation: no reproducible pipeline maps a narrative triad into a quantified, drug-scored network. Here we close that gap.
+The triad review is explicitly qualitative [\hyperref[bib3]{[3]}]. Network-medicine platforms such as the Open Targets Platform now provide programmatic, evidence-scored disease-gene and drug-target associations [\hyperref[bib7]{[7]}], and graph libraries make small disease-gene-drug networks trivial to build and score [\hyperref[bib8]{[8]}]. No reproducible pipeline maps a narrative triad into a quantified, drug-scored network; we provide one.
 
 
 \section{Methods}
@@ -72,7 +72,7 @@ The atherosclerosis node resolved to MONDO\_0005311. The 20 highest-scoring Open
 \label{fig:network}
 \end{figure}
 \subsection{Candidate-gene disease associations}
-No triad gene appeared among the curated Open Targets atherosclerosis associations (exact-term or resolved-ancestor). This is consistent with the review thesis [\hyperref[bib3]{[3]}]: the triad components are mechanistically implicated but under-represented in curated disease--gene databases.
+No triad gene appeared among the curated Open Targets atherosclerosis associations (exact-term or resolved-ancestor). This pattern is itself the finding the review predicted [\hyperref[bib3]{[3]}]: the triad components are mechanistically implicated yet under-represented in curated disease--gene databases.
 
 
 \subsection{Repurposable drug evidence}

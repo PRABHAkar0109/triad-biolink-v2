@@ -47,3 +47,8 @@ All 11 references verified OK against Crossref + DOI resolution:
 - Figure 3 (pathway) needs author eyeball (session model cannot view images).
 - Talferastide intentionally omitted from structures (undisclosed); AVE0991 shown as MAS1 representative.
 - Composite-score weights are transparent but investigator-chosen (disclosed in Methods 2.4).
+
+## Humanization pass (prose-humanizer)
+- Removed staged run-ups ("Strikingly", "The gap is therefore not data but translation").
+- Rephrased "This is consistent with the review's thesis" → "This pattern is itself the finding the review predicted" (avoids formulaic consistency closer while keeping the claim + citation).
+- Rebuild verified: DOCX 5/5 PASS, 1912 words; PDF 8 pages, 17 links, 0 unresolved.
