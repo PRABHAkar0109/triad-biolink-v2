@@ -1,0 +1,157 @@
+candidate_class,target_gene,ensembl,origin,ot_atherosclerosis_score,ot_disease_match,known_drug_count,known_drugs,mechanistic_rationale,degree_centrality,drug_score,network_score,ot_link_score,mechanism_score,composite,n_lit,lit_papers,lit_score,rank
+TLR4 antagonist,TLR4,ENSG00000136869,curated (review),,,3,RESATORVID [ClinicalTrials.gov;TTD] | ERITORAN TETRASODIUM [ClinicalTrials.gov] | ERITORAN [ClinicalTrials.gov;TTD],Block LPS-driven vascular inflammation,0.1,1.2,0.1,0.0,0.9,69.0,4,"[
+{
+""source"": ""EuropePMC"",
+""title"": ""Aggregated Low-Density Lipoprotein (agLDL) Triggers Inflammatory Responses in Macrophages through Toll-Like Receptor 4 (TLR4)"",
+""year"": ""2026"",
+""pmid"": null
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Receptors and Receptor Heteromers in Atherosclerosis."",
+""year"": ""2026"",
+""pmid"": ""43092004""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""From Dysbiosis to Vascular Disease: the Gut Microbiota in Type 2 Diabetes and Atherosclerosis."",
+""year"": ""2026"",
+""pmid"": ""43002339""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Zeaxanthin inhibits endothelial pyroptosis and alleviates atherosclerotic plaque formation by suppressing Ang2-mediated activation of TLR4/NLRP3 signaling pathway."",
+""year"": ""2026"",
+""pmid"": ""42863181""
+}
+]",0.5,1
+Ang(1-7) analogue (AVE0991),MAS1,ENSG00000130368,curated (review),,,1,TALFIRASTIDE [ClinicalTrials.gov;INN;TTD;USAN],"MAS1 receptor agonism, vasodilation",0.0333,0.533,0.0333,0.0,1.0,42.0,4,"[
+{
+""source"": ""EuropePMC"",
+""title"": ""Angiotensin II prevents the metabolic but not the transdifferentiating effect of EGF on vascular smooth muscle cells from human female donors."",
+""year"": ""2026"",
+""pmid"": ""42291242""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""High-intensity interval training attenuates urothelial nerve growth factor and angiotensin axis in hypertensive urinary bladder."",
+""year"": ""2026"",
+""pmid"": ""42162196""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Post-Traumatic Stress Disorder and Atherosclerosis: Co-Phenomena, or Cause-and-Effect?"",
+""year"": ""2026"",
+""pmid"": ""42799940""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Nutraceuticals for the Management of Cardiovascular Health: A Mechanistic and Evidence-Based Review Focusing on Atherosclerosis and Hypertension."",
+""year"": ""2026"",
+""pmid"": ""42514295""
+}
+]",0.5,2
+"ACE2 activator (e.g. DIZE, diminazene)",ACE2,ENSG00000130234,curated (review),,,0,,Restore protective Ang(1-7) arm,0.0,0.0,0.0,0.0,1.0,20.0,4,"[
+{
+""source"": ""EuropePMC"",
+""title"": ""Metabolic Milieu and Susceptibility: The Combined Benefits of Targeting AMPK and ACE2 for Metabolic Disorders and COVID-19."",
+""year"": ""2026"",
+""pmid"": ""42941771""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Local Hematopoietic Bone Marrow Renin-Angiotensin System as a Potential Contributor of Systemic Arterial Hypertension."",
+""year"": ""2026"",
+""pmid"": ""43101009""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Progress in research on RAAS inhibitors regulating inflammatory responses and oxidative stress: from molecular mechanisms to clinical evidence."",
+""year"": ""2026"",
+""pmid"": ""42959508""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Associations of Angiotensin-Converting Enzyme 2 Activity With Markers of Endothelial Dysfunction and Oxidative Stress in Young Healthy Adults: The African-PREDICT Study."",
+""year"": ""2026"",
+""pmid"": ""42885783""
+}
+]",0.5,3
+"TMA lyase inhibitor (3,3-DMB)",CutC,ENSG00000119929,curated (microbial TMA lyase - no human ortholog; host target = FMO3),,,0,,Block microbial TMA synthesis,0.0,0.0,0.0,0.0,0.9,19.0,4,"[
+{
+""source"": ""EuropePMC"",
+""title"": ""Trimethylamine N-oxide (TMAO) in heat stroke: molecular mechanisms from gut dysbiosis to multi-organ injury."",
+""year"": ""2026"",
+""pmid"": ""42997316""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Astragaloside IV treatment is associated with caecal microbial differences without an observed reduction in high-choline-associated plasma TMAO: a pilot mouse study."",
+""year"": ""2026"",
+""pmid"": ""43100676""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""A review on the beneficial and detrimental roles of gut microbiota-derived trimethylamine-N-oxide (TMAO)."",
+""year"": ""2026"",
+""pmid"": ""43034801""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""The Gut-Heart-Kidney Axis in Heart Failure: Trimethylamine N-Oxide and Beyond-A State-of-the-Art Review."",
+""year"": ""2026"",
+""pmid"": ""42792795""
+}
+]",0.5,4
+Prebiotic / SCFA modulator,GPR41,ENSG00000185897,curated (review),,,0,,Microbiome-directed protection,0.0,0.0,0.0,0.0,0.9,19.0,4,"[
+{
+""source"": ""EuropePMC"",
+""title"": ""From Dysbiosis to Vascular Disease: the Gut Microbiota in Type 2 Diabetes and Atherosclerosis."",
+""year"": ""2026"",
+""pmid"": ""43002339""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""The Gut-Heart Axis in Cardiovascular Disease: Microbial Metabolites, Mediterranean and Traditional Turkish Dietary Patterns, and Personalized Medicine."",
+""year"": ""2026"",
+""pmid"": ""42794738""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Targeting the Gut Microbiome in Cardiovascular Disease: Current Therapeutic Strategies and Future Perspectives."",
+""year"": ""2026"",
+""pmid"": ""42797073""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Immunopathology of metabolic syndrome: effects on gut microbiota and antibiotic resistance."",
+""year"": ""2026"",
+""pmid"": ""43032363""
+}
+]",0.5,5
+FMO3 inhibitor,FMO3,ENSG00000007933,curated (review),,,0,,Cut TMAO production -> lower CV risk,0.0,0.0,0.0,0.0,0.5,15.0,4,"[
+{
+""source"": ""EuropePMC"",
+""title"": ""Antiruisi Attenuates Atherosclerosis in High-Fat-Diet-Fed ApoE&lt;sup&gt;-/-&lt;/sup&gt; Mice and Is Associated with Alterations in the Gut Microbiota."",
+""year"": ""2026"",
+""pmid"": ""43083120""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Reframing the Trimethylamine-Trimethylamine N-Oxide Axis in Chronic Kidney Disease: A Life-Course Perspective."",
+""year"": ""2026"",
+""pmid"": ""43092957""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""Trimethylamine N-oxide (TMAO) in heat stroke: molecular mechanisms from gut dysbiosis to multi-organ injury."",
+""year"": ""2026"",
+""pmid"": ""42997316""
+},
+{
+""source"": ""EuropePMC"",
+""title"": ""From Fecal Microbial Potential to Circulating Trimethylamine N-oxide and Cardiovascular Events: A Narrative Review."",
+""year"": ""2026"",
+""pmid"": ""42835796""
+}
+]",0.5,6
