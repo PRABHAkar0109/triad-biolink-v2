@@ -1,0 +1,7 @@
+candidate_class,target_gene,ensembl,origin,ot_atherosclerosis_score,ot_disease_match,known_drug_count,known_drugs,mechanistic_rationale,degree_centrality
+"TMA lyase inhibitor (3,3-DMB)",CutC,ENSG00000119929,curated (microbial TMA lyase - no human ortholog; host target = FMO3),,,0,,Block microbial TMA synthesis,0.0
+"ACE2 activator (e.g. DIZE, diminazene)",ACE2,ENSG00000130234,curated (review),,,0,,Restore protective Ang(1-7) arm,0.0
+Ang(1-7) analogue (AVE0991),MAS1,ENSG00000130368,curated (review),,,1,TALFIRASTIDE [ClinicalTrials.gov;INN;TTD;USAN],"MAS1 receptor agonism, vasodilation",0.0333
+FMO3 inhibitor,FMO3,ENSG00000007933,curated (review),,,0,,Cut TMAO production -> lower CV risk,0.0
+TLR4 antagonist,TLR4,ENSG00000136869,curated (review),,,3,RESATORVID [ClinicalTrials.gov;TTD] | ERITORAN TETRASODIUM [ClinicalTrials.gov] | ERITORAN [ClinicalTrials.gov;TTD],Block LPS-driven vascular inflammation,0.1
+Prebiotic / SCFA modulator,GPR41,ENSG00000185897,curated (review),,,0,,Microbiome-directed protection,0.0
