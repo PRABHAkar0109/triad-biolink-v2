@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
+  <meta lastmodifieddate="2026-11-29">
+    <creator>NetworkX 3.7</creator>
+  </meta>
+  <graph defaultedgetype="undirected" mode="static" name="">
+    <attributes mode="static" class="edge">
+      <attribute id="1" title="kind" type="string" />
+    </attributes>
+    <attributes mode="static" class="node">
+      <attribute id="0" title="kind" type="string" />
+    </attributes>
+    <nodes>
+      <node id="ACE2" label="ACE2">
+        <attvalues>
+          <attvalue for="0" value="seed" />
+        </attvalues>
+      </node>
+      <node id="MAS1" label="MAS1">
+        <attvalues>
+          <attvalue for="0" value="seed" />
+        </attvalues>
+      </node>
+      <node id="FMO3" label="FMO3">
+        <attvalues>
+          <attvalue for="0" value="seed" />
+        </attvalues>
+      </node>
+      <node id="TLR4" label="TLR4">
+        <attvalues>
+          <attvalue for="0" value="seed" />
+        </attvalues>
+      </node>
+      <node id="FFAR3" label="FFAR3">
+        <attvalues>
+          <attvalue for="0" value="seed" />
+        </attvalues>
+      </node>
+      <node id="TJP1/ZO-1" label="TJP1/ZO-1">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="OCLN" label="OCLN">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="CLDN1" label="CLDN1">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="CLDN4" label="CLDN4">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="JAM2" label="JAM2">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="JAM3" label="JAM3">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="MUC2" label="MUC2">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="MUC5B" label="MUC5B">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="CDH1" label="CDH1">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="CTNNB1" label="CTNNB1">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="PRKCD" label="PRKCD">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="PARD6A" label="PARD6A">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="PARD6B" label="PARD6B">
+        <attvalues>
+          <attvalue for="0" value="barrier" />
+        </attvalues>
+      </node>
+      <node id="Escherichia" label="Escherichia">
+        <attvalues>
+          <attvalue for="0" value="pathogen" />
+        </attvalues>
+      </node>
+      <node id="Enterococcus" label="Enterococcus">
+        <attvalues>
+          <attvalue for="0" value="pathogen" />
+        </attvalues>
+      </node>
+      <node id="Streptococcus" label="Streptococcus">
+        <attvalues>
+          <attvalue for="0" value="pathogen" />
+        </attvalues>
+      </node>
+      <node id="Parabacteroides" label="Parabacteroides">
+        <attvalues>
+          <attvalue for="0" value="pathogen" />
+        </attvalues>
+      </node>
+      <node id="Akkermansia" label="Akkermansia">
+        <attvalues>
+          <attvalue for="0" value="commensal" />
+        </attvalues>
+      </node>
+      <node id="Faecalibacterium" label="Faecalibacterium">
+        <attvalues>
+          <attvalue for="0" value="commensal" />
+        </attvalues>
+      </node>
+      <node id="Roseburia" label="Roseburia">
+        <attvalues>
+          <attvalue for="0" value="commensal" />
+        </attvalues>
+      </node>
+      <node id="Bifidobacterium" label="Bifidobacterium">
+        <attvalues>
+          <attvalue for="0" value="commensal" />
+        </attvalues>
+      </node>
+      <node id="Lactobacillus" label="Lactobacillus">
+        <attvalues>
+          <attvalue for="0" value="commensal" />
+        </attvalues>
+      </node>
+      <node id="LPS" label="LPS">
+        <attvalues>
+          <attvalue for="0" value="product" />
+        </attvalues>
+      </node>
+      <node id="Flagellin" label="Flagellin">
+        <attvalues>
+          <attvalue for="0" value="product" />
+        </attvalues>
+      </node>
+      <node id="TMA(gut)" label="TMA(gut)">
+        <attvalues>
+          <attvalue for="0" value="product" />
+        </attvalues>
+      </node>
+      <node id="TMAO" label="TMAO">
+        <attvalues>
+          <attvalue for="0" value="product" />
+        </attvalues>
+      </node>
+      <node id="SCFA" label="SCFA">
+        <attvalues>
+          <attvalue for="0" value="product" />
+        </attvalues>
+      </node>
+      <node id="CRP" label="CRP">
+        <attvalues>
+          <attvalue for="0" value="inflammation" />
+        </attvalues>
+      </node>
+      <node id="TNF" label="TNF">
+        <attvalues>
+          <attvalue for="0" value="inflammation" />
+        </attvalues>
+      </node>
+      <node id="IL18" label="IL18">
+        <attvalues>
+          <attvalue for="0" value="inflammation" />
+        </attvalues>
+      </node>
+      <node id="CCL2" label="CCL2">
+        <attvalues>
+          <attvalue for="0" value="inflammation" />
+        </attvalues>
+      </node>
+      <node id="AGT" label="AGT">
+        <attvalues>
+          <attvalue for="0" value="inflammation" />
+        </attvalues>
+      </node>
+      <node id="APOA1" label="APOA1">
+        <attvalues>
+          <attvalue for="0" value="inflammation" />
+        </attvalues>
+      </node>
+      <node id="PON1" label="PON1">
+        <attvalues>
+          <attvalue for="0" value="inflammation" />
+        </attvalues>
+      </node>
+      <node id="Atherosclerosis" label="Atherosclerosis">
+        <attvalues>
+          <attvalue for="0" value="disease" />
+        </attvalues>
+      </node>
+    </nodes>
+    <edges>
+      <edge source="ACE2" target="CLDN1" id="0">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="ACE2" target="CTNNB1" id="1">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="ACE2" target="CRP" id="2">
+        <attvalues>
+          <attvalue for="1" value="inflammation" />
+        </attvalues>
+      </edge>
+      <edge source="ACE2" target="Atherosclerosis" id="3">
+        <attvalues>
+          <attvalue for="1" value="seed-disease" />
+        </attvalues>
+      </edge>
+      <edge source="MAS1" target="CLDN1" id="4">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="MAS1" target="CRP" id="5">
+        <attvalues>
+          <attvalue for="1" value="inflammation" />
+        </attvalues>
+      </edge>
+      <edge source="MAS1" target="Atherosclerosis" id="6">
+        <attvalues>
+          <attvalue for="1" value="seed-disease" />
+        </attvalues>
+      </edge>
+      <edge source="FMO3" target="TMA(gut)" id="7">
+        <attvalues>
+          <attvalue for="1" value="product-receptor" />
+        </attvalues>
+      </edge>
+      <edge source="FMO3" target="CLDN1" id="8">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="FMO3" target="CRP" id="9">
+        <attvalues>
+          <attvalue for="1" value="inflammation" />
+        </attvalues>
+      </edge>
+      <edge source="FMO3" target="Atherosclerosis" id="10">
+        <attvalues>
+          <attvalue for="1" value="seed-disease" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="LPS" id="11">
+        <attvalues>
+          <attvalue for="1" value="product-receptor" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="Flagellin" id="12">
+        <attvalues>
+          <attvalue for="1" value="product-receptor" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="TJP1/ZO-1" id="13">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="OCLN" id="14">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="MUC2" id="15">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="JAM3" id="16">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="CTNNB1" id="17">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="CDH1" id="18">
+        <attvalues>
+          <attvalue for="1" value="hetnet-bridge" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="CRP" id="19">
+        <attvalues>
+          <attvalue for="1" value="inflammation" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="Atherosclerosis" id="20">
+        <attvalues>
+          <attvalue for="1" value="seed-disease" />
+        </attvalues>
+      </edge>
+      <edge source="FFAR3" target="SCFA" id="21">
+        <attvalues>
+          <attvalue for="1" value="product-receptor" />
+        </attvalues>
+      </edge>
+      <edge source="FFAR3" target="CRP" id="22">
+        <attvalues>
+          <attvalue for="1" value="inflammation" />
+        </attvalues>
+      </edge>
+      <edge source="FFAR3" target="Atherosclerosis" id="23">
+        <attvalues>
+          <attvalue for="1" value="seed-disease" />
+        </attvalues>
+      </edge>
+      <edge source="TJP1/ZO-1" target="LPS" id="24">
+        <attvalues>
+          <attvalue for="1" value="barrier-breach" />
+        </attvalues>
+      </edge>
+      <edge source="TJP1/ZO-1" target="OCLN" id="25">
+        <attvalues>
+          <attvalue for="1" value="barrier" />
+        </attvalues>
+      </edge>
+      <edge source="TJP1/ZO-1" target="CDH1" id="26">
+        <attvalues>
+          <attvalue for="1" value="barrier" />
+        </attvalues>
+      </edge>
+      <edge source="OCLN" target="LPS" id="27">
+        <attvalues>
+          <attvalue for="1" value="barrier-breach" />
+        </attvalues>
+      </edge>
+      <edge source="CLDN1" target="LPS" id="28">
+        <attvalues>
+          <attvalue for="1" value="barrier-breach" />
+        </attvalues>
+      </edge>
+      <edge source="CLDN1" target="CLDN4" id="29">
+        <attvalues>
+          <attvalue for="1" value="barrier" />
+        </attvalues>
+      </edge>
+      <edge source="JAM2" target="JAM3" id="30">
+        <attvalues>
+          <attvalue for="1" value="barrier" />
+        </attvalues>
+      </edge>
+      <edge source="MUC2" target="LPS" id="31">
+        <attvalues>
+          <attvalue for="1" value="barrier-breach" />
+        </attvalues>
+      </edge>
+      <edge source="MUC2" target="MUC5B" id="32">
+        <attvalues>
+          <attvalue for="1" value="barrier" />
+        </attvalues>
+      </edge>
+      <edge source="CDH1" target="CTNNB1" id="33">
+        <attvalues>
+          <attvalue for="1" value="barrier" />
+        </attvalues>
+      </edge>
+      <edge source="PRKCD" target="PARD6A" id="34">
+        <attvalues>
+          <attvalue for="1" value="barrier" />
+        </attvalues>
+      </edge>
+      <edge source="Escherichia" target="LPS" id="35">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="Escherichia" target="TMA(gut)" id="36">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="Enterococcus" target="Flagellin" id="37">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="Streptococcus" target="LPS" id="38">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="Parabacteroides" target="TMA(gut)" id="39">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="Akkermansia" target="SCFA" id="40">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="Faecalibacterium" target="SCFA" id="41">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="Roseburia" target="SCFA" id="42">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="Bifidobacterium" target="SCFA" id="43">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="Lactobacillus" target="SCFA" id="44">
+        <attvalues>
+          <attvalue for="1" value="curated-microbial" />
+        </attvalues>
+      </edge>
+      <edge source="TMA(gut)" target="TMAO" id="45">
+        <attvalues>
+          <attvalue for="1" value="metabolic" />
+        </attvalues>
+      </edge>
+      <edge source="CRP" target="Atherosclerosis" id="46">
+        <attvalues>
+          <attvalue for="1" value="disease" />
+        </attvalues>
+      </edge>
+      <edge source="TNF" target="Atherosclerosis" id="47">
+        <attvalues>
+          <attvalue for="1" value="disease" />
+        </attvalues>
+      </edge>
+      <edge source="IL18" target="Atherosclerosis" id="48">
+        <attvalues>
+          <attvalue for="1" value="disease" />
+        </attvalues>
+      </edge>
+      <edge source="CCL2" target="Atherosclerosis" id="49">
+        <attvalues>
+          <attvalue for="1" value="disease" />
+        </attvalues>
+      </edge>
+      <edge source="AGT" target="Atherosclerosis" id="50">
+        <attvalues>
+          <attvalue for="1" value="disease" />
+        </attvalues>
+      </edge>
+      <edge source="APOA1" target="Atherosclerosis" id="51">
+        <attvalues>
+          <attvalue for="1" value="disease" />
+        </attvalues>
+      </edge>
+      <edge source="PON1" target="Atherosclerosis" id="52">
+        <attvalues>
+          <attvalue for="1" value="disease" />
+        </attvalues>
+      </edge>
+    </edges>
+  </graph>
+</gexf>
