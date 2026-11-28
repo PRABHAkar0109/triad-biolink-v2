@@ -127,7 +127,7 @@ def main():
         ec = {"curated-microbial":"#8e44ad","product-receptor":"#1abc9c","barrier-breach":"#c0392b",
               "barrier":"#ca6f1e","hetnet-bridge":"#e67e22","inflammation":"#e74c3c",
               "disease":"#c2185b","seed-disease":"#f2a03d","metabolic":"#2980b9"}.get(k, "#bdc3c7")
-        style = "--" if k == "hetnet-bridge" else ":" if k == "barrier-breach" else ""
+        style = "dashed" if k == "hetnet-bridge" else "dotted" if k == "barrier-breach" else "solid"
         dotlines.append(f'  "{u}" -- "{v}" [color="{ec}",style="{style}",penwidth=1.1];')
     dotlines.append("}")
     (OUT / "triad_network.dot").write_text("\n".join(dotlines))
