@@ -3,9 +3,11 @@ ACE2,CLDN1,hetnet-bridge
 ACE2,CTNNB1,hetnet-bridge
 ACE2,CRP,inflammation
 ACE2,Atherosclerosis,seed-disease
+ACE2,DIZE (diminazene),drug-target
 MAS1,CLDN1,hetnet-bridge
 MAS1,CRP,inflammation
 MAS1,Atherosclerosis,seed-disease
+MAS1,AVE0991,drug-target
 FMO3,TMA(gut),product-receptor
 FMO3,CLDN1,hetnet-bridge
 FMO3,CRP,inflammation
@@ -20,6 +22,8 @@ TLR4,CTNNB1,hetnet-bridge
 TLR4,CDH1,hetnet-bridge
 TLR4,CRP,inflammation
 TLR4,Atherosclerosis,seed-disease
+TLR4,Resatorvid (TAK-242),drug-target
+TLR4,Eritoran (E5564),drug-target
 FFAR3,SCFA,product-receptor
 FFAR3,CRP,inflammation
 FFAR3,Atherosclerosis,seed-disease

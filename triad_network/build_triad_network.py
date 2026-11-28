@@ -22,6 +22,13 @@ OUT.mkdir(parents=True, exist_ok=True)
 SEEDS = ["ACE2", "MAS1", "FMO3", "TLR4", "FFAR3"]
 DISEASE = "Atherosclerosis"
 
+# clinical drug candidates (from Open Targets drug-evidence, Phase B)
+DRUGS = {
+    "TLR4": ["Resatorvid (TAK-242)", "Eritoran (E5564)"],
+    "MAS1": ["AVE0991"],
+    "ACE2": ["DIZE (diminazene)"],
+}
+
 BARRIER = ["TJP1/ZO-1", "OCLN", "CLDN1", "CLDN4", "JAM2", "JAM3", "MUC2", "MUC5B",
            "CDH1", "CTNNB1", "PRKCD", "PARD6A", "PARD6B"]
 PATHO   = ["Escherichia", "Enterococcus", "Streptococcus", "Parabacteroides"]
@@ -58,6 +65,8 @@ EDGES = [
     *[(s,"CRP","inflammation") for s in SEEDS],
     *[(c,"Atherosclerosis","disease") for c in CORE],
     *[(s,"Atherosclerosis","seed-disease") for s in SEEDS],
+    # clinical drug candidates -> their triad target (Open Targets evidence)
+    *[(d, t, "drug-target") for t, ds in DRUGS.items() for d in ds],
 ]
 
 # ------------------------------------------------------------------
@@ -65,10 +74,12 @@ EDGES = [
 # ------------------------------------------------------------------
 def build_graph():
     G = nx.Graph()
-    for n in SEEDS + BARRIER + PATHO + COMMEN + PRODS + CORE + [DISEASE]:
+    drugnames = [d for ds in DRUGS.values() for d in ds]
+    for n in SEEDS + BARRIER + PATHO + COMMEN + PRODS + CORE + drugnames + [DISEASE]:
         kind = ("seed" if n in SEEDS else "barrier" if n in BARRIER else
                 "pathogen" if n in PATHO else "commensal" if n in COMMEN else
-                "product" if n in PRODS else "inflammation" if n in CORE else "disease")
+                "product" if n in PRODS else "inflammation" if n in CORE else
+                "drug" if n in drugnames else "disease")
         G.add_node(n, kind=kind)
     for a, b, k in EDGES:
         G.add_edge(a, b, kind=k)
@@ -109,7 +120,7 @@ def main():
     dotlines = ["graph triad {"]
     colmap = {"disease":"#c2185b", "seed":"#f2a03d", "barrier":"#e67e22",
               "pathogen":"#8e44ad", "commensal":"#1e8449", "product":"#1abc9c",
-              "inflammation":"#e74c3c"}
+              "inflammation":"#e74c3c", "drug":"#5dade2"}
     for n, kind, c in ranks:
         color = colmap.get(kind, "#95a5a6")
         fs = max(11, 10 + 16 * c)
@@ -117,7 +128,7 @@ def main():
             dotlines.append(f'  "{n}" [style=filled,fillcolor="{color}",fontcolor=white,shape=circle,fontsize={fs:.0f},penwidth=2];')
         elif kind == "disease":
             dotlines.append(f'  "{n}" [style=filled,fillcolor="{color}",fontcolor=white,shape=doublecircle,fontsize=17,penwidth=2.5];')
-        elif kind in ("pathogen","commensal"):
+        elif kind in ("pathogen","commensal","drug"):
             dotlines.append(f'  "{n}" [style=filled,fillcolor="{color}",fontcolor=white,shape=box,fontsize=10,penwidth=1.2];')
         else:
             dotlines.append(f'  "{n}" [style=filled,fillcolor="{color}",fontcolor=white,shape=ellipse,fontsize={fs:.0f}];')
@@ -126,7 +137,8 @@ def main():
         k = d.get("kind", "")
         ec = {"curated-microbial":"#8e44ad","product-receptor":"#1abc9c","barrier-breach":"#c0392b",
               "barrier":"#ca6f1e","hetnet-bridge":"#e67e22","inflammation":"#e74c3c",
-              "disease":"#c2185b","seed-disease":"#f2a03d","metabolic":"#2980b9"}.get(k, "#bdc3c7")
+              "disease":"#c2185b","seed-disease":"#f2a03d","metabolic":"#2980b9",
+              "drug-target":"#2471a3"}.get(k, "#bdc3c7")
         style = "dashed" if k == "hetnet-bridge" else "dotted" if k == "barrier-breach" else "solid"
         dotlines.append(f'  "{u}" -- "{v}" [color="{ec}",style="{style}",penwidth=1.1];')
     dotlines.append("}")

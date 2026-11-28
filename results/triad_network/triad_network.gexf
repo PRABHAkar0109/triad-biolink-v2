@@ -206,6 +206,26 @@
           <attvalue for="0" value="inflammation" />
         </attvalues>
       </node>
+      <node id="Resatorvid (TAK-242)" label="Resatorvid (TAK-242)">
+        <attvalues>
+          <attvalue for="0" value="drug" />
+        </attvalues>
+      </node>
+      <node id="Eritoran (E5564)" label="Eritoran (E5564)">
+        <attvalues>
+          <attvalue for="0" value="drug" />
+        </attvalues>
+      </node>
+      <node id="AVE0991" label="AVE0991">
+        <attvalues>
+          <attvalue for="0" value="drug" />
+        </attvalues>
+      </node>
+      <node id="DIZE (diminazene)" label="DIZE (diminazene)">
+        <attvalues>
+          <attvalue for="0" value="drug" />
+        </attvalues>
+      </node>
       <node id="Atherosclerosis" label="Atherosclerosis">
         <attvalues>
           <attvalue for="0" value="disease" />
@@ -233,247 +253,267 @@
           <attvalue for="1" value="seed-disease" />
         </attvalues>
       </edge>
-      <edge source="MAS1" target="CLDN1" id="4">
+      <edge source="ACE2" target="DIZE (diminazene)" id="4">
+        <attvalues>
+          <attvalue for="1" value="drug-target" />
+        </attvalues>
+      </edge>
+      <edge source="MAS1" target="CLDN1" id="5">
         <attvalues>
           <attvalue for="1" value="hetnet-bridge" />
         </attvalues>
       </edge>
-      <edge source="MAS1" target="CRP" id="5">
+      <edge source="MAS1" target="CRP" id="6">
         <attvalues>
           <attvalue for="1" value="inflammation" />
         </attvalues>
       </edge>
-      <edge source="MAS1" target="Atherosclerosis" id="6">
+      <edge source="MAS1" target="Atherosclerosis" id="7">
         <attvalues>
           <attvalue for="1" value="seed-disease" />
         </attvalues>
       </edge>
-      <edge source="FMO3" target="TMA(gut)" id="7">
+      <edge source="MAS1" target="AVE0991" id="8">
+        <attvalues>
+          <attvalue for="1" value="drug-target" />
+        </attvalues>
+      </edge>
+      <edge source="FMO3" target="TMA(gut)" id="9">
         <attvalues>
           <attvalue for="1" value="product-receptor" />
         </attvalues>
       </edge>
-      <edge source="FMO3" target="CLDN1" id="8">
+      <edge source="FMO3" target="CLDN1" id="10">
         <attvalues>
           <attvalue for="1" value="hetnet-bridge" />
         </attvalues>
       </edge>
-      <edge source="FMO3" target="CRP" id="9">
+      <edge source="FMO3" target="CRP" id="11">
         <attvalues>
           <attvalue for="1" value="inflammation" />
         </attvalues>
       </edge>
-      <edge source="FMO3" target="Atherosclerosis" id="10">
+      <edge source="FMO3" target="Atherosclerosis" id="12">
         <attvalues>
           <attvalue for="1" value="seed-disease" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="LPS" id="11">
+      <edge source="TLR4" target="LPS" id="13">
         <attvalues>
           <attvalue for="1" value="product-receptor" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="Flagellin" id="12">
+      <edge source="TLR4" target="Flagellin" id="14">
         <attvalues>
           <attvalue for="1" value="product-receptor" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="TJP1/ZO-1" id="13">
+      <edge source="TLR4" target="TJP1/ZO-1" id="15">
         <attvalues>
           <attvalue for="1" value="hetnet-bridge" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="OCLN" id="14">
+      <edge source="TLR4" target="OCLN" id="16">
         <attvalues>
           <attvalue for="1" value="hetnet-bridge" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="MUC2" id="15">
+      <edge source="TLR4" target="MUC2" id="17">
         <attvalues>
           <attvalue for="1" value="hetnet-bridge" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="JAM3" id="16">
+      <edge source="TLR4" target="JAM3" id="18">
         <attvalues>
           <attvalue for="1" value="hetnet-bridge" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="CTNNB1" id="17">
+      <edge source="TLR4" target="CTNNB1" id="19">
         <attvalues>
           <attvalue for="1" value="hetnet-bridge" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="CDH1" id="18">
+      <edge source="TLR4" target="CDH1" id="20">
         <attvalues>
           <attvalue for="1" value="hetnet-bridge" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="CRP" id="19">
+      <edge source="TLR4" target="CRP" id="21">
         <attvalues>
           <attvalue for="1" value="inflammation" />
         </attvalues>
       </edge>
-      <edge source="TLR4" target="Atherosclerosis" id="20">
+      <edge source="TLR4" target="Atherosclerosis" id="22">
         <attvalues>
           <attvalue for="1" value="seed-disease" />
         </attvalues>
       </edge>
-      <edge source="FFAR3" target="SCFA" id="21">
+      <edge source="TLR4" target="Resatorvid (TAK-242)" id="23">
+        <attvalues>
+          <attvalue for="1" value="drug-target" />
+        </attvalues>
+      </edge>
+      <edge source="TLR4" target="Eritoran (E5564)" id="24">
+        <attvalues>
+          <attvalue for="1" value="drug-target" />
+        </attvalues>
+      </edge>
+      <edge source="FFAR3" target="SCFA" id="25">
         <attvalues>
           <attvalue for="1" value="product-receptor" />
         </attvalues>
       </edge>
-      <edge source="FFAR3" target="CRP" id="22">
+      <edge source="FFAR3" target="CRP" id="26">
         <attvalues>
           <attvalue for="1" value="inflammation" />
         </attvalues>
       </edge>
-      <edge source="FFAR3" target="Atherosclerosis" id="23">
+      <edge source="FFAR3" target="Atherosclerosis" id="27">
         <attvalues>
           <attvalue for="1" value="seed-disease" />
         </attvalues>
       </edge>
-      <edge source="TJP1/ZO-1" target="LPS" id="24">
+      <edge source="TJP1/ZO-1" target="LPS" id="28">
         <attvalues>
           <attvalue for="1" value="barrier-breach" />
         </attvalues>
       </edge>
-      <edge source="TJP1/ZO-1" target="OCLN" id="25">
+      <edge source="TJP1/ZO-1" target="OCLN" id="29">
         <attvalues>
           <attvalue for="1" value="barrier" />
         </attvalues>
       </edge>
-      <edge source="TJP1/ZO-1" target="CDH1" id="26">
+      <edge source="TJP1/ZO-1" target="CDH1" id="30">
         <attvalues>
           <attvalue for="1" value="barrier" />
         </attvalues>
       </edge>
-      <edge source="OCLN" target="LPS" id="27">
+      <edge source="OCLN" target="LPS" id="31">
         <attvalues>
           <attvalue for="1" value="barrier-breach" />
         </attvalues>
       </edge>
-      <edge source="CLDN1" target="LPS" id="28">
+      <edge source="CLDN1" target="LPS" id="32">
         <attvalues>
           <attvalue for="1" value="barrier-breach" />
         </attvalues>
       </edge>
-      <edge source="CLDN1" target="CLDN4" id="29">
+      <edge source="CLDN1" target="CLDN4" id="33">
         <attvalues>
           <attvalue for="1" value="barrier" />
         </attvalues>
       </edge>
-      <edge source="JAM2" target="JAM3" id="30">
+      <edge source="JAM2" target="JAM3" id="34">
         <attvalues>
           <attvalue for="1" value="barrier" />
         </attvalues>
       </edge>
-      <edge source="MUC2" target="LPS" id="31">
+      <edge source="MUC2" target="LPS" id="35">
         <attvalues>
           <attvalue for="1" value="barrier-breach" />
         </attvalues>
       </edge>
-      <edge source="MUC2" target="MUC5B" id="32">
+      <edge source="MUC2" target="MUC5B" id="36">
         <attvalues>
           <attvalue for="1" value="barrier" />
         </attvalues>
       </edge>
-      <edge source="CDH1" target="CTNNB1" id="33">
+      <edge source="CDH1" target="CTNNB1" id="37">
         <attvalues>
           <attvalue for="1" value="barrier" />
         </attvalues>
       </edge>
-      <edge source="PRKCD" target="PARD6A" id="34">
+      <edge source="PRKCD" target="PARD6A" id="38">
         <attvalues>
           <attvalue for="1" value="barrier" />
         </attvalues>
       </edge>
-      <edge source="Escherichia" target="LPS" id="35">
+      <edge source="Escherichia" target="LPS" id="39">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="Escherichia" target="TMA(gut)" id="36">
+      <edge source="Escherichia" target="TMA(gut)" id="40">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="Enterococcus" target="Flagellin" id="37">
+      <edge source="Enterococcus" target="Flagellin" id="41">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="Streptococcus" target="LPS" id="38">
+      <edge source="Streptococcus" target="LPS" id="42">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="Parabacteroides" target="TMA(gut)" id="39">
+      <edge source="Parabacteroides" target="TMA(gut)" id="43">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="Akkermansia" target="SCFA" id="40">
+      <edge source="Akkermansia" target="SCFA" id="44">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="Faecalibacterium" target="SCFA" id="41">
+      <edge source="Faecalibacterium" target="SCFA" id="45">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="Roseburia" target="SCFA" id="42">
+      <edge source="Roseburia" target="SCFA" id="46">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="Bifidobacterium" target="SCFA" id="43">
+      <edge source="Bifidobacterium" target="SCFA" id="47">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="Lactobacillus" target="SCFA" id="44">
+      <edge source="Lactobacillus" target="SCFA" id="48">
         <attvalues>
           <attvalue for="1" value="curated-microbial" />
         </attvalues>
       </edge>
-      <edge source="TMA(gut)" target="TMAO" id="45">
+      <edge source="TMA(gut)" target="TMAO" id="49">
         <attvalues>
           <attvalue for="1" value="metabolic" />
         </attvalues>
       </edge>
-      <edge source="CRP" target="Atherosclerosis" id="46">
+      <edge source="CRP" target="Atherosclerosis" id="50">
         <attvalues>
           <attvalue for="1" value="disease" />
         </attvalues>
       </edge>
-      <edge source="TNF" target="Atherosclerosis" id="47">
+      <edge source="TNF" target="Atherosclerosis" id="51">
         <attvalues>
           <attvalue for="1" value="disease" />
         </attvalues>
       </edge>
-      <edge source="IL18" target="Atherosclerosis" id="48">
+      <edge source="IL18" target="Atherosclerosis" id="52">
         <attvalues>
           <attvalue for="1" value="disease" />
         </attvalues>
       </edge>
-      <edge source="CCL2" target="Atherosclerosis" id="49">
+      <edge source="CCL2" target="Atherosclerosis" id="53">
         <attvalues>
           <attvalue for="1" value="disease" />
         </attvalues>
       </edge>
-      <edge source="AGT" target="Atherosclerosis" id="50">
+      <edge source="AGT" target="Atherosclerosis" id="54">
         <attvalues>
           <attvalue for="1" value="disease" />
         </attvalues>
       </edge>
-      <edge source="APOA1" target="Atherosclerosis" id="51">
+      <edge source="APOA1" target="Atherosclerosis" id="55">
         <attvalues>
           <attvalue for="1" value="disease" />
         </attvalues>
       </edge>
-      <edge source="PON1" target="Atherosclerosis" id="52">
+      <edge source="PON1" target="Atherosclerosis" id="56">
         <attvalues>
           <attvalue for="1" value="disease" />
         </attvalues>
