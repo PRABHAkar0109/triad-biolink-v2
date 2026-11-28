@@ -1,0 +1,254 @@
+{
+  "manuscript_id": "triad_computational_v1",
+  "core_claim": "Reproducible in-silico pipeline operationalizing the atherosclerosis-ACE2-dysbiosis triad into a disease-gene network with ranked repurposable targets; triad genes under-represented in curated OT associations (novelty), TLR4/MAS1 strongest drug evidence.",
+  "plotting_plan": [
+    {
+      "figure_id": "fig1_network",
+      "title": "Triad disease-gene network (atherosclerosis core + triad genes)",
+      "plot_type": "diagram",
+      "data_source": "experimental_log.md",
+      "objective": "Cytoscape-style: central atherosclerosis medallion, OT genes blue, triad genes amber, drug leaf nodes green.",
+      "aspect_ratio": "1:1"
+    },
+    {
+      "figure_id": "fig2_drugs",
+      "title": "Repurposable drug-candidate structures (RDKit 2D grid)",
+      "plot_type": "diagram",
+      "data_source": "experimental_log.md",
+      "objective": "Drug structures resatorvid, eritoran, talferastide, DIZE with status labels.",
+      "aspect_ratio": "4:3"
+    },
+    {
+      "figure_id": "fig3_pathway",
+      "title": "Pathway schematic of triad feedback loops",
+      "plot_type": "diagram",
+      "data_source": "both",
+      "objective": "inflammation->ACE2/AngII/Ang(1-7); dysbiosis->TMAO/FMO3; LPS->TLR4; SCFA->FFAR3 with feedback arrows.",
+      "aspect_ratio": "16:9"
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "Atherosclerosis remains a leading global cause of mortality; the review's triad (inflammation, ACE2 loss, gut dysbiosis) explains heterogeneity in progression.",
+      "problem_gap_hypothesis": "The triad is narrative; no reproducible computational pipeline has translated it into a quantified disease-gene network with ranked repurposable targets.",
+      "search_directions": [
+        "Open Targets disease-gene associations for atherosclerosis",
+        "ACE2/RAS axis and cardiovascular disease",
+        "gut dysbiosis, TMAO and atherosclerosis",
+        "network-medicine drug repurposing methods"
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Cluster prior work: RAS/ACE2 axis, gut dysbiosis/TMAO in atherosclerosis, network-medicine repurposing, and pipeline reproducibility.",
+      "subsections": [
+        {
+          "subsection_title": "RAS and ACE2 in cardiovascular disease",
+          "methodology_cluster": "molecular biology of RAS, ACE2/Ang(1-7)/MAS1 axis",
+          "sota_investigation_mission": "Confirm ACE2 is protective and down-regulated by inflammation",
+          "limitation_hypothesis": "Most ACE2 work is COVID-centric, not cardio-repurposing",
+          "limitation_search_queries": [
+            "ACE2 atherosclerosis inflammation",
+            "ACE2 Ang(1-7) vascular protection"
+          ],
+          "bridge_to_our_method": "We treat ACE2/MAS1 as quantified network nodes with OT evidence"
+        },
+        {
+          "subsection_title": "Gut microbiome and TMAO in atherosclerosis",
+          "methodology_cluster": "microbiome-metabolite axis (TMAO/FMO3, SCFA/FFAR3)",
+          "sota_investigation_mission": "Confirm TMAO and LPS contribute to atherogenesis",
+          "limitation_hypothesis": "Metabolite pathway targets rarely integrated with drug repurposing",
+          "limitation_search_queries": [
+            "TMAO FMO3 atherosclerosis",
+            "gut dysbiosis gut barrier atherosclerosis"
+          ],
+          "bridge_to_our_method": "We include host FMO3 and microbial CutC content in the network"
+        },
+        {
+          "subsection_title": "Network-medicine drug repurposing",
+          "methodology_cluster": "disease-gene-drug networks, Open Targets, Hetionet",
+          "sota_investigation_mission": "Survey established repurposing pipelines",
+          "limitation_hypothesis": "Generic pipelines don't encode a bespoke triad's mechanism",
+          "limitation_search_queries": [
+            "drug repurposing disease gene network",
+            "Open Targets platform API"
+          ],
+          "bridge_to_our_method": "Our pipeline maps the triad into a canonical disease-gene network API"
+        }
+      ]
+    }
+  },
+  "section_plan": [
+    {
+      "section_title": "1. Introduction",
+      "subsections": [
+        {
+          "subsection_title": "1.1 The triad hypothesis",
+          "content_bullets": [
+            "Atherosclerosis burden despite therapy",
+            "Review defines the triad",
+            "Computational gap"
+          ],
+          "citation_hints": [
+            "review_lifesci_2026",
+            "atherosclerosis_process_2014"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "2. Methods",
+      "subsections": [
+        {
+          "subsection_title": "2.1 Triad concept-to-network mapping",
+          "content_bullets": [
+            "Node definition (genes)",
+            "Curated triad genes"
+          ],
+          "citation_hints": [
+            "review_lifesci_2026"
+          ]
+        },
+        {
+          "subsection_title": "2.2 Disease and gene annotation sources",
+          "content_bullets": [
+            "Open Targets v4 API",
+            "MyGene.info mapping"
+          ],
+          "citation_hints": [
+            "opentargets_2017",
+            "mygene_2012"
+          ]
+        },
+        {
+          "subsection_title": "2.3 Network construction and metrics",
+          "content_bullets": [
+            "NetworkX graph",
+            "Degree centrality"
+          ],
+          "citation_hints": [
+            "networkx_2008"
+          ]
+        },
+        {
+          "subsection_title": "2.4 Drug-evidence retrieval and scoring",
+          "content_bullets": [
+            "OT drugAndClinicalCandidates",
+            "Composite score"
+          ],
+          "citation_hints": [
+            "opentargets_2023"
+          ]
+        },
+        {
+          "subsection_title": "2.5 Literature evidence",
+          "content_bullets": [
+            "Europe PMC search",
+            "Semantic Scholar DOI lookup"
+          ],
+          "citation_hints": [
+            "europepmc_2015",
+            "semanticscholar_2021"
+          ]
+        },
+        {
+          "subsection_title": "2.6 Reproducibility and code",
+          "content_bullets": [
+            "Notebooks A/B/C in fork",
+            "Forked pipeline"
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "3. Results",
+      "subsections": [
+        {
+          "subsection_title": "3.1 The triad network",
+          "content_bullets": [
+            "25 OT-evidenced genes",
+            "6 curated triad genes",
+            "31 nodes"
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "3.2 Candidate-gene disease associations",
+          "content_bullets": [
+            "None in OT curated set (novelty)",
+            "Ancestry matching"
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "3.3 Repurposable drug evidence",
+          "content_bullets": [
+            "TLR4: 3 clinical drugs",
+            "MAS1: 1 clinical drug",
+            "Others: 0"
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "3.4 Ranked candidate panel",
+          "content_bullets": [
+            "Composite scores",
+            "Ranking table"
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "4. Discussion",
+      "subsections": [
+        {
+          "subsection_title": "4.1 Interpretation of the triad",
+          "content_bullets": [
+            "Network reflects mechanism"
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "4.2 Why triad genes are under-represented",
+          "content_bullets": [
+            "Curated DB bias",
+            "Novelty support"
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "4.3 Repurposing implications",
+          "content_bullets": [
+            "TLR4 clinical candidates",
+            "MAS1 clinical candidate"
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "4.4 Limitations",
+          "content_bullets": [
+            "OT coverage",
+            "No docking/expression",
+            "Single disease ID"
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "5. Conclusion",
+      "subsections": [
+        {
+          "subsection_title": "5.1 Summary",
+          "content_bullets": [
+            "Reproducible pipeline",
+            "Ranked targets",
+            "Next steps"
+          ],
+          "citation_hints": []
+        }
+      ]
+    }
+  ]
+}
