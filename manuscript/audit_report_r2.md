@@ -42,3 +42,11 @@ FMO3 Cell Rep, TMAO Nat Med).
 ## Open reviewer items (author-only)
 - User should eyeball Fig 4 (drug nodes now visible in blue boxes).
 - Structural coverage statement: Hetionet has no bacterial taxa -> microbial layer curated.
+
+## Reviewer round r2 (humanizer + reviewer-loop) — 2026-11-29
+- **AI-tell scan**: clean; 0 staged run-ups, 0 forced triads, only 1x "Importantly" (single warranted), 1x "Comprehensive" (in a title).
+- **Reviewer-loop claims audit** vs source data:
+  - Verdict: all quantitative claims verified OK **except** expanded-gene count (manuscript said 571; source union = **565**). Corrected in abstract + Results 3.7 (DOCX + LaTeX); LPL 0.571 score untouched.
+  - Verified OK: top-20 inflammatory targets, 49 affinity pairs, FMO3/ACE2/TLR4 named binders, top-60 candidates (crizotinib, sirolimus, dabrafenib, clopidogrel...).
+- **Readability**: split long run-on in Results 3.7.
+- Rebuilt + re-verified: DOCX 5/5 PASS (4271 words); PDF 17pp, 46 links, 0 unresolved.
