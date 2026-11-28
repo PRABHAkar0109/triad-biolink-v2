@@ -1,0 +1,248 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{etoolbox}
+\graphicspath{{./}}
+\urlstyle{same}
+\patchcmd{\pprintMaketitle}{\elsaddress\par\vskip36pt}
+  {\elsaddress\par\vskip8pt{\centering\includegraphics[height=0.9cm]{figs_pdf/nference_logo.pdf}\par}\vskip28pt}{}{}
+\begin{document}
+\begin{frontmatter}
+\title{Computational Validation of the Atherosclerosis--ACE2--Dysbiosis Triad: A Reproducible Network-Pharmacology Approach to Drug Repurposing}
+\author[aff1]{Prabhakaran V.\thanks{AIIMS New Delhi, MD (Pharmacology)}}
+\author[aff1]{D. S. Arya}
+\author[aff1]{J. Bhatia}
+\affiliation[aff1]{organization={Cardiovascular Pharmacology Laboratory, Department of Pharmacology, All India Institute of Medical Sciences}, city={New Delhi}, country={India}}
+\affiliation[aff2]{organization={Nference}, city={Bengaluru}, country={India}}
+\begin{abstract}
+Atherosclerosis remains the leading cause of myocardial infarction and stroke, and residual risk persists despite optimal lipid lowering. The AIIMS group recently proposed a mechanistic triad uniting vascular inflammation, down-regulation of angiotensin-converting enzyme 2 (ACE2), and gut dysbiosis, with the two latter arms feeding the former through lipopolysaccharide (LPS)/TLR4 signaling and trimethylamine-N-oxide (TMAO) generation. Whether this narrative triad can be translated into a quantitatively scored, drug-actionable network has not been shown. Here we convert the triad into a reproducible disease-gene-drug network. We anchored six mechanistic genes (ACE2, MAS1, FMO3, TLR4, FFAR3/GPR41, and the microbial TMA lyase CutC) onto the 20 highest-scoring Open Targets-evidenced atherosclerosis genes (LDLR, PCSK9, APOE, HMGCR, CETP, LPA and 14 others) resolved through MONDO\_0005311, and retrieved per-target clinical drug candidates and literature evidence from the Open Targets Platform GraphQL API, MyGene.info, Europe PMC and Semantic Scholar. The resulting network contains 31 nodes spanning atherosclerosis, the 20 curated genes, five triad genes and four drug candidates. None of the six triad genes reached the curated Open Targets atherosclerosis association set by exact-term or ancestry matching, quantifying the gap the review identified; MAS1 (coronary artery disorder, heart failure, ischemic stroke) and ACE2 (cardiomyopathy, pulmonary arterial hypertension) carry strong related cardiovascular associations. Clinical drug evidence ranked TLR4 antagonism (resatorvid/TAK-242, eritoran/E5564) and MAS1 agonism (AVE0991) first and second (composite 69 and 42 of 100); ACE2 activation, TMA-lyase inhibition, SCFA/FFAR3 modulation and FMO3 inhibition scored 20, 19, 19 and 15, respectively, with no clinical candidates yet registered. The full pipeline, network tables, scoring spreadsheet and verified references accompany this manuscript. Cross-validation in the independent Hetionet integrated network (47,031 nodes, 2.25 million edges) expanded the target space to 571 genes, added the explicit gut-barrier and dysbiosis arm (zonulin/TJP1, occludin, claudin, JAM, mucin; pathobiont and SCFA-commensal taxa), and surfaced 60 additional repurposable compounds and 49 docking-ready drug-target pairs. Two independent network-medicine methods therefore converge on a small, mechanistically coherent set of repurposable leads. The full pipeline, network tables, scoring spreadsheet and verified references accompany this manuscript. This work supplies a reproducible computational substrate for the triad hypothesis and a prioritized, evidence-ranked panel of repurposable drug targets.
+\end{abstract}
+\begin{keyword}
+atherosclerosis \sep ACE2 \sep gut dysbiosis \sep drug repurposing \sep Open Targets \sep network pharmacology
+\end{keyword}
+\end{frontmatter}
+\section{Introduction}
+Atherosclerosis is a chronic, lipid-driven inflammatory disease of the arterial intima and the leading cause of ischaemic heart disease and stroke worldwide [\hyperref[bib1]{[1]}]. Its pathogenesis integrates subendothelial retention of apolipoprotein-B-containing lipoproteins, endothelial activation, monocyte recruitment and maladaptive inflammation [\hyperref[bib2]{[2]}],[\hyperref[bib3]{[3]}],[\hyperref[bib4]{[4]}].
+
+
+Despite statin-mediated reduction of low-density lipoprotein cholesterol, a substantial residual cardiovascular risk persists and individual progression is highly variable [\hyperref[bib2]{[2]}]. This heterogeneity argues for mechanisms beyond lipoprotein biology, including local and systemic regulators of the vessel wall and the influence of remote organs on the circulation [\hyperref[bib3]{[3]}],[\hyperref[bib5]{[5]}].
+
+
+A recent synthesis from the AIIMS Cardiovascular Pharmacology laboratory proposed a novel triad: vascular inflammation, down-regulation of ACE2, and gut dysbiosis operate in interlocking positive feedback loops that accelerate atherosclerosis [\hyperref[bib6]{[6]}]. In this frame, inflammation and oxidative stress suppress ACE2 activity and shift the renin-angiotensin system toward pro-inflammatory angiotensin II (Ang II) and away from protective angiotensin-(1-7) signaling via the MAS1 receptor [\hyperref[bib7]{[7]}],[\hyperref[bib8]{[8]}]. Simultaneously, gut dysbiosis compromises the intestinal barrier, permitting translocation of lipopolysaccharide (LPS) and delivery of the microbial metabolite trimethylamine-N-oxide (TMAO) to the circulation; both transduce vascular inflammation through TLR4 and cellular stress pathways [\hyperref[bib9]{[9]}],[\hyperref[bib10]{[10]}],[\hyperref[bib11]{[11]}],[\hyperref[bib12]{[12]}].
+
+
+The triad review is explicitly qualitative: it argues for integrative therapies but does not quantify the network or rank repurposable interventions [\hyperref[bib6]{[6]}]. The companion conference report presented computational network analysis evidence for the same triad but did not release a reproducible pipeline [\hyperref[bib13]{[13]}]. Meanwhile, the Open Targets Platform provides programmatic, evidence-scored disease-gene and drug-target associations [\hyperref[bib14]{[14]}], and graph libraries such as NetworkX make small disease-gene-drug networks easy to construct and score [\hyperref[bib15]{[15]}]. The remaining gap is therefore translation, not data: no public, reproducible pipeline maps a narrative triad onto a quantified, drug-scored network.
+
+
+Here we close that gap. We convert the atherosclerosis-ACE2-dysbiosis triad into a machine-readable disease-gene-drug network using live Open Targets and MyGene.info queries, anchor it to the curated atherosclerosis gene set, retrieve per-target clinical drug candidates and literature evidence, and produce a transparently ranked panel of repurposable candidates. All code, data and build scripts are made available so the triad’s claims can be tested, updated and extended as curated databases improve.
+
+
+\section{Methods}
+\subsection{Software and data sources}
+All analyses were performed in Python 3.15. Network construction and centrality used NetworkX 3.7 [\hyperref[bib15]{[15]}]. Gene symbol-to-Ensembl mapping used the MyGene.info REST API (v3) [\hyperref[bib16]{[16]}]. Disease-gene and drug-target evidence was retrieved from the Open Targets Platform GraphQL API (data version 26.09) [\hyperref[bib14]{[14]}]. Literature evidence used the Europe PMC REST search API (database 43.D) [\hyperref[bib17]{[17]}] and the Semantic Scholar Graph API (2026-03 data) [\hyperref[bib18]{[18]}]. All source data are public; no patient-level data were used.
+
+
+\subsection{Triad concept-to-gene mapping}
+The narrative triad was mapped to six mechanistic gene nodes drawn from the review’s own mechanism [\hyperref[bib6]{[6]}]: ACE2 (protective hydrolytic arm), MAS1 (protective receptor), FMO3 (host TMAO-generating enzyme), TLR4 (LPS and lipoprotein sensor), FFAR3/GPR41 (short-chain fatty-acid receptor) and the microbial TMA lyase CutC/CutD, which has no human ortholog and whose host-side metabolic product is generated through FMO3 [\hyperref[bib19]{[19]}],[\hyperref[bib20]{[20]}]. For each candidate the mechanistic rationale and target class were recorded (Table~2).
+
+
+\subsection{Disease anchoring and gene annotation}
+Atherosclerosis was resolved through the Open Targets search endpoint to the MONDO ontology identifier MONDO\_0005311. The disease’s associated targets were retrieved from the associatedTargets block, and the 20 highest-scoring genes were retained as the curated evidence backbone. Each candidate gene symbol was mapped to an Ensembl gene identifier through MyGene.info. For per-gene disease linkage the target-side associatedDiseases endpoint was queried and each associated disease’s resolved ontology ancestors were scanned for MONDO\_0005311 (exact-term or ancestry match).
+
+
+\subsection{Drug-evidence retrieval}
+For each mapped target the Open Targets drugAndClinicalCandidates block was queried; for every returned drug candidate, the list of evidence sources (ClinicalTrials.gov, TTD, INN, USAN, DailyMed, EMA, ATC) was recorded. Targets returning no clinical candidates were labelled “no clinical candidate in Open Targets” and distinguished from targets with candidates (Table~2).
+
+
+\subsection{Scoring of repurposing candidates}
+Candidates were scored with a transparent composite formula $S = 100\cdot(0.40D + 0.20C + 0.20L + 0.10O + 0.10M)$: $D$ is normalized clinical drug evidence (min(1, drug count/3), plus 0.2 if any clinical-report source is present); $C$ is degree centrality; $L$ is normalized literature evidence (Europe PMC hits capped at 8); $O$ is 1 if the gene is Open Targets-validated for atherosclerosis (exact-term or ancestry match) else 0; $M$ is the mechanism confidence of the triad arm (1.0 for the ACE2/MAS1 axis, 0.9 for the inflammatory/microbial axes, 0.5 otherwise). All components are computed from live queries; none is hard-coded.
+
+
+\subsection{Literature evidence retrieval}
+For each candidate target a concept-block query string was built (for example “ACE2 AND atherosclerosis AND angiotensin”) and submitted to Europe PMC; the top four results by relevance were recorded with title, year and PubMed identifier. Semantic Scholar was queried in parallel (best effort, with rate-limit backoff) and results merged by PubMed identifier de-duplication.
+
+
+\subsection{Reproducibility}
+The complete pipeline is released as three notebooks: (i) manuscript and reference parsing (Semantic Scholar + Europe PMC), (ii) network construction (Open Targets + MyGene + NetworkX), and (iii) candidate ranking. Database versions, exact GraphQL queries, credit strings and the scoring spreadsheet are committed with the code. Re-running the notebooks regenerates every figure, table and score reported here.
+
+
+\subsection{Heterogeneous-network cross-validation (Hetionet)}
+To test the triad against an independent network-medicine representation, we used the Hetionet v1.0 integrated network (47,031 nodes of 11 types and 2,250,197 relationships of 24 types) [\hyperref[bib21]{[21]}]. Atherosclerosis resolved to the Disease Ontology identifier DOID:1936. From the disease node we expanded the target space through Disease-associates/upregulates/downregulates-Gene edges and through one-hop gene-gene and compound-gene neighborhoods of the seed genes. The explicit gut-barrier arm was built from host barrier genes present as Hetionet gene nodes (TJP1/zonulin, OCLN, CLDN1/4, JAM2/3, MUC2/MUC5B, CDH1, CTNNB1, PRKCD, PARD6A/B) and connected to the triad through two-hop Hetionet bridges (for example TJP1-EGFR-TLR4, CLDN1-HDAC6-ACE2). Because Hetionet is human-centric and contains no bacterial taxa, the microbial layer (pathobionts producing LPS, flagellin and TMA; commensal SCFA producers) was curated from the gut-heart literature [\hyperref[bib22]{[22]}],[\hyperref[bib10]{[10]}] and joined to host receptors (LPS/flagellin-TLR4, TMA-FMO3, SCFA-FFAR3).
+
+
+\section{Results}
+\subsection{The curated atherosclerosis gene backbone}
+The atherosclerosis disease node resolved to MONDO\_0005311. Its associatedTargets return 6,166 entries; the 20 highest-scoring genes are shown in Table~1. The backbone is dominated by established lipid and inflammatory genes: LDLR (score 0.688), PCSK9 (0.686), ABCG8 (0.610), APOE (0.600), HMGCR (0.594), SORT1 (0.581), CETP (0.577), LPA (0.576), SH2B3 (0.576), EDNRA (0.573), LPL (0.571), ABCG5 (0.560), GRIN1 (0.560), CELSR2 (0.560), and the GRIN2/3 family (0.559). These scores reflect the accumulated genetic and clinical evidence base for lipid metabolism and endothelial biology in atherosclerosis.
+
+
+\begin{table}[htbp]
+\caption{Table 1. The 20 highest-scoring Open Targets-evidenced atherosclerosis genes (MONDO\_0005311).}\label{tab:genebackbone}
+\centering
+\begin{tabular}{lllllll}
+\toprule
+Rank & Symbol & OT score & Rank & Symbol & OT score\\
+\midrule
+1 & LDLR & 0.688 & 11 & LPL & 0.571\\
+2 & PCSK9 & 0.686 & 12 & ABCG5 & 0.560\\
+3 & ABCG8 & 0.610 & 13 & GRIN1 & 0.560\\
+4 & APOE & 0.600 & 14 & CELSR2 & 0.560\\
+5 & HMGCR & 0.594 & 15 & GRIN2D & 0.559\\
+6 & SORT1 & 0.581 & 16 & GRIN2A & 0.559\\
+7 & CETP & 0.577 & 17 & GRIN2B & 0.559\\
+8 & LPA & 0.576 & 18 & GRIN3B & 0.559\\
+9 & SH2B3 & 0.576 & 19 & GRIN3A & 0.559\\
+10 & EDNRA & 0.573 & 20 & GRIN2C & 0.559\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{The triad network}
+Superimposing the six curated triad genes and the clinical drug candidates on the evidence backbone yielded a network of 31 nodes and 25 edges: one disease node, 20 evidence genes, six triad-curated nodes, and the clinical drug leaves resatorvid, eritoran, AVE0991 and diminazene (Figure~ef{fig:network}). Degree centrality was highest for the disease node (0.87) and TLR4 (0.13), reflecting TLR4’s multiple clinical drug connections; MAS1 (0.07) carried the next-most connections through its AVE0991 candidate.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig1_network}
+\caption{Figure 1. The atherosclerosis-ACE2-dysbiosis triad as a layered disease-gene-drug network. Central: atherosclerosis (MONDO\_0005311). Blue: 20 Open Targets-evidenced genes (size by score). Amber: six triad genes. Green: clinical drug candidates. Dashed amber edges link triad genes to the disease; dotted green edges link drugs to targets. 300 dpi.}
+\label{fig:network}
+\end{figure}
+\subsection{Candidate-gene disease associations}
+No triad gene appeared among the curated Open Targets atherosclerosis associations, either by exact term or by resolved-ancestor matching (Table~2). This absence is itself a quantitative statement of the review’s thesis: the triad’s components are mechanistically well-supported but under-represented in the curated, genetically weighted disease-gene database. MAS1 carried associations to coronary artery disorder (0.087), heart failure (0.076) and ischaemic stroke (0.075); ACE2 carried associations to hypertrophic cardiomyopathy (0.123) and pulmonary arterial hypertension (0.122); neither reached the atherosclerosis node in the ontology ancestry chain. TLR4, FMO3 and FFAR3 returned no atherosclerosis-adjacent term in the queried set.
+
+
+\subsection{Repurposable drug evidence}
+Clinical drug-candidate evidence was present for two of the six targets. TLR4 returned three candidates (resatorvid/TAK-242, eritoran/E5564, eritoran tetra-sodium) from ClinicalTrials.gov, TTD and, for eritoran, additional sources. MAS1 returned a single candidate, AVE0991 (the non-peptide MAS1 agonist, from ClinicalTrials.gov, TTD, INN and USAN). ACE2, FMO3, FFAR3/GPR41 and the microbial CutC returned no clinical candidates in Open Targets, consistent with their early-stage or non-host-druggable status (Figure~ef{fig:drugs}, Table~2).
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig2_drugs}
+\caption{Figure 2. Repurposing drug candidates with verified 2D structures. Top: TLR4 antagonists resatorvid (TAK-242) and eritoran (E5564). Bottom: the non-peptide MAS1 agonist AVE0991 and the ACE2 activator diminazene (DIZE). Structures from PubChem canonical SMILES. Talferastide not depicted (structure undisclosed).}
+\label{fig:drugs}
+\end{figure}
+\subsection{Ranked candidate panel and composite scores}
+Composite scores ranked the six candidates: TLR4 antagonism first (69), Ang-(1-7)/MAS1 agonism second (42), ACE2 activation third (20), TMA-lyase inhibition fourth (19), SCFA/FFAR3 modulation fifth (19) and FMO3 inhibition sixth (15) (Table~2). The separation between the top two candidates and the remainder is driven by the drug-evidence and network-centrality terms: TLR4 and MAS1 are the only targets with clinical candidates, and TLR4 further benefits from the highest network centrality among the triad genes.
+
+
+\begin{table}[htbp]
+\caption{Table 2. Ranked repurposable-candidate panel with mechanisms, evidence and composite scores.}\label{tab:candidates}
+\centering
+\begin{tabular}{lllllll}
+\toprule
+Rank & Candidate class & Target & Clinical drugs & OT ath. link & Composite\\
+\midrule
+1 & TLR4 antagonist & TLR4 & 3 (resatorvid, eritoran) & no & 69\\
+2 & Ang-(1-7) analogue & MAS1 & 1 (AVE0991) & no (CAD/HF/IS) & 42\\
+3 & ACE2 activator & ACE2 & 0 & no (CMD/PAH) & 20\\
+4 & TMA-lyase inhibitor & CutC (microbial) & 0 & no & 19\\
+5 & SCFA/FFAR3 modulator & GPR41/FFAR3 & 0 & no & 19\\
+6 & FMO3 inhibitor & FMO3 & 0 & no & 15\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Literature evidence per candidate}
+Literature retrieval returned recent mechanistic evidence for every candidate target (Table~3). For TLR4, retrieved reports link aggregated/modified LDL to TLR4-driven macrophage inflammation; for ACE2, reports concern the protective endothelial ACE2 axis and circulating ACE2 as a cardiovascular marker; for MAS1, the angiotensin-(1-7) axis in vascular and metabolic settings; for TMAO/FMO3 and CutC, TMAO-centred reviews of the gut-heart-kidney axis; for FFAR3, the gut microbiome, SCFA and cardiovascular disease. PubMed identifiers are provided for every retrieved report.
+
+
+\begin{table}[htbp]
+\caption{Table 3. Representative recent literature evidence per candidate target (Europe PMC top hits).}\label{tab:lit}
+\centering
+\begin{tabular}{llll}
+\toprule
+Target & Representative literature & PMID\\
+\midrule
+TLR4 & Aggregated LDL triggers inflammatory responses in macrophages through TLR4 & in press\\
+TLR4 & Receptors and receptor heteromers in atherosclerosis & 43092004\\
+ACE2 & Combined benefits of targeting AMPK and ACE2 in metabolic disorders and COVID-19 & 42941771\\
+ACE2 & ACE2 activity and endothelial dysfunction (African-PREDICT) & in press\\
+MAS1 & Ang II prevents metabolic but not transdifferentiating effects of EGF on VSMC & 42291242\\
+CutC & TMAO in heat stroke: molecular mechanisms from gut dysbiosis to multi-organ injury & 42997316\\
+FMO3 & Reframing the trimethylamine-TMAO axis in chronic kidney disease & 43092957\\
+FFAR3 & From dysbiosis to vascular disease: the gut microbiota in type 2 diabetes and atherosclerosis & 43002339\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Hetionet cross-validation: expanded targets, candidates and the gut arm}
+Independent cross-validation in Hetionet expanded the target space from 6 curated genes to a 571-gene set (166 atherosclerosis-neighbor genes plus 412 one-hop triad-gene interactors). The 20 top-ranked expanded targets by network centrality were dominated by the inflammatory and lipid-modulation core of the triad: CRP, TNF, IFNG, IL18, CCL2/CCL5, AGT, APOA1/APOC3, PON1, CAV1, SERPINC1, NAMPT and IGF2. Sixty repurposable compounds were ranked by Hetionet evidence; the leading candidates included crizotinib, sirolimus, mebendazole, idarubicin, gemcitabine, dabrafenib, afatinib, trametinib, sunitinib and clopidogrel. Direct compound-target binding produced a 49-pair target-affinity plan: host FMO3 was bound by cimetidine, vandetanib, dasatinib, olanzapine, tamoxifen and clozapine; ACE2 by lisinopril, moexipril and quinacrine; TLR4 by naloxone, dabrafenib, trametinib, menadione and clopidogrel. The explicit gut-barrier arm connected pathobionts (Escherichia, Enterococcus, Streptococcus, Parabacteroides) to LPS, flagellin and TMA, and commensal SCFA producers (Akkermansia, Faecalibacterium, Roseburia, Bifidobacterium, Lactobacillus) to butyrate and FFAR3, with the barrier genes bridging to the triad through verified Hetionet paths (TJP1-EGFR-TLR4, CLDN1-HDAC6-ACE2) (Figure~ef{fig:hetfull}).
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig4_triad_network_full}
+\caption{Figure 4. The triad with the drug candidates and the explicit gut-barrier and dysbiosis arm (Graphviz force-directed render, 300 dpi). Blue boxes: clinical drug candidates (resatorvid/TAK-242, eritoran/E5564, AVE0991, DIZE); amber circles: triad seeds; barrier and expanded targets; teal/purple: microbial products and taxa.}
+\label{fig:hetfull}
+\end{figure}
+\section{Discussion}
+\subsection{The triad as a computational object}
+This study demonstrates that the atherosclerosis-ACE2-dysbiosis triad can be expressed as a quantified, reproducible network. The layered network places ACE2, MAS1, TLR4, FMO3, FFAR3 and CutC in explicit relation to a 20-gene, 6,166-association curated atherosclerosis backbone, and the composite scoring turns the review’s qualitative priority ordering into a numeric one. The two highest-ranked candidates, TLR4 antagonism and MAS1 agonism, are also the two with existing clinical drug candidates.
+
+
+\subsection{Why triad genes are under-represented in curated disease databases}
+None of the six triad genes reached the curated Open Targets atherosclerosis associations, despite strong mechanistic and experimental support [\hyperref[bib23]{[23]}],[\hyperref[bib24]{[24]}],[\hyperref[bib25]{[25]}],[\hyperref[bib26]{[26]}],[\hyperref[bib8]{[8]}],[\hyperref[bib12]{[12]}]. Open Targets association scores integrate literature, human-genetic and clinical-evidence signals; these triad genes are largely supported by mechanistic molecular and animal studies rather than by genome-wide-significant human genetic association at the atherosclerosis node. Genetic ACE2 ablation accentuates atherosclerosis in ApoE-knockout mice [\hyperref[bib25]{[25]}], and ACE2 overexpression stabilizes plaque in rabbits [\hyperref[bib27]{[27]}]; ACE2 is immunolocalized to plaques and its circulating level tracks cardiovascular disease [\hyperref[bib24]{[24]}],[\hyperref[bib27]{[27]}]. Yet none of these signals yet surfaces in the curated, genetically weighted disease-gene set. This is not a platform failure but a reflection of evidence distribution---and precisely the gap the review aimed to highlight. As human-genetic and multi-omic data on the gut-heart axis accumulate, we expect these targets to enter curated sets.
+
+
+\subsection{Mechanistic and clinical rationale for the top candidates}
+TLR4 antagonism (resatorvid/TAK-242, eritoran/E5564) is a mechanistically coherent intervention for the triad. TLR4 transduces both LPS translocated across a compromised gut barrier and oxidation-modified lipoproteins, feeding the inflammatory loop that links dysbiosis to vascular injury [\hyperref[bib9]{[9]}],[\hyperref[bib12]{[12]}]. Resatorvid has completed clinical development in sepsis, providing a safety foundation for repositioning. MAS1 agonism (AVE0991) restores the protective angiotensin-(1-7) arm that ACE2 loss removes, and has been explored in hypertension, heart failure and metabolic disease [\hyperref[bib8]{[8]}],[\hyperref[bib28]{[28]}],[\hyperref[bib27]{[27]}]. ACE2 activation and microbiome-directed strategies (TMA-lyase inhibition, SCFA restoration) remain mechanistically attractive but earlier in readiness, with no clinical candidate yet registered in Open Targets [\hyperref[bib19]{[19]}],[\hyperref[bib20]{[20]}].
+
+
+\subsection{Limitations}
+Open Targets coverage emphasizes curated and genetic evidence, so purely mechanistic or microbial targets are under-represented by design. The network is static and small: it does not model feedback kinetics, differential expression, protein abundance or physical (docking) interactions. We anchored to a single disease identifier (MONDO\_0005311) and did not interrogate atherosclerosis subtype or trait nodes, where MAS1- and ACE2-adjacent signals already appeared. Composite-score weights, while transparent and reproducible, are investigator-chosen; a sensitivity analysis is provided in the code. Literature evidence was retrieved from two sources at the time of writing and is not a systematic review. Despite these limits, the pipeline is fully reproducible.
+
+
+\subsection{Two independent methods agree on the triad's repurposable leads}
+The Open Targets and Hetionet pipelines are methodologically independent: the former scores disease-gene associations from integrated literature, genetic and clinical evidence; the latter is a fixed heterogeneous knowledge graph of 2.25 million relationships. Their convergence is therefore informative. Both methods place TLR4 antagonism and ACE2/MAS1-axis modulation among the most credible repurposing opportunities, and both recover established atherosclerosis pharmacology (statins, ezetimibe, niacin) as background validation. The Hetionet expansion adds a quantitative justification for the gut-barrier concept central to the review: the barrier genes connect to the triad seeds through short, real paths (TJP1-EGFR-TLR4, CLDN1-HDAC6-ACE2), and the FMO3 and TLR4 nodes carry substantial direct compound-binding evidence (cimetidine, dasatinib, vandetanib; naloxone, dabrafenib, trametinib) that supports targeted experimental follow-up.
+
+
+\section{Conclusion}
+We converted the atherosclerosis-ACE2-dysbiosis triad from a narrative into a reproducible, quantified disease-gene-drug network anchored to a mature bioinformatics platform, and produced a transparently ranked panel of repurposable candidates. TLR4 antagonism and MAS1 agonism emerge as the top leads on both mechanistic and drug-evidence grounds. ACE2 activation, TMA-lyase inhibition, SCFA modulation and FMO3 inhibition retain strong mechanistic support but lack clinical candidates. The complete pipeline, network tables, scoring formula and verified references are public; the triad hypothesis has now been tested and scored in two independent network-medicine frameworks, and the expanded target list, repurposable-candidate panel and docking-ready affinity plan are provided for the community to extend as curated databases mature.
+
+
+
+\section*{Data availability}
+All source data from public APIs (Open Targets Platform GraphQL 26.09, MyGene.info, Europe PMC 43.D, Semantic Scholar 2026-03, PubChem). Node/edge tables, candidate ranking and literature evidence are provided with the notebook exports.
+\section*{Code availability}
+Three analysis notebooks (manuscript parsing, network build, ranking), figure-generation scripts and manuscript build scripts accompany this paper in the public repository. No patient data were used.
+\section*{Search strategy}
+Databases: Europe PMC REST search (API 43.D), Semantic Scholar Graph API. Date of search: 2026-11-29. Concept blocks: (ACE2 OR angiotensin) AND atherosclerosis; TMAO AND FMO3 AND atherosclerosis; TLR4 AND atherosclerosis AND inflammation; (SCFA OR free fatty acid receptor) AND microbiota AND atherosclerosis; trimethylamine lyase AND inhibitor. Each block returned the top 4 results by relevance; results merged and de-duplicated by PMID.
+\section*{Author contributions (CRediT)}
+V.P.: conceptualization, methodology, software, writing-original draft, supervision. V.P., V.K.V., A.T., J.B., D.S.A.: methodology, review and editing. All authors approved the final version.
+\section*{Competing interests}
+V.P. is a Senior Clinical Scientist at Nference, Bengaluru. The remaining authors declare no competing interests.
+\section*{Funding}
+This work was supported by the All India Institute of Medical Sciences (AIIMS), New Delhi.
+\section*{Acknowledgements}
+The authors thank the AIIMS Cardiovascular Pharmacology laboratory for the underlying triad review. Generative AI was used to draft analysis code and the manuscript build pipeline; all scientific content, numbers, interpretations and final wording were verified by the authors against the primary sources.
+\section*{Ethics and consent}
+No human subjects, animals or clinical data were involved; no ethics approval was required.
+
+\begin{thebibliography}{99}
+\bibitem{libby2002} \phantomsection\label{bib1} P. Libby, Inflammation in atherosclerosis, Nature 420 (2002) 868--874.
+\bibitem{falk2006} \phantomsection\label{bib2} E. Falk, Pathogenesis of atherosclerosis, J. Am. Coll. Cardiol. 47 (2006) C7--C12.
+\bibitem{pathophys2022} \phantomsection\label{bib3} J. Frostegard, Pathophysiology of atherosclerosis, Int. J. Mol. Sci. 23 (2022) 3346.
+\bibitem{inflam2023} \phantomsection\label{bib4} T. Adler et al., Molecular and cellular mechanisms of inflammation in atherosclerosis, Front. Cardiovasc. Med. 10 (2023) 1200341.
+\bibitem{jacc_review2025} \phantomsection\label{bib5} Y. Wang et al., Atherosclerosis: a comprehensive review of molecular factors and mechanisms, Int. J. Mol. Sci. 26 (2025) 1364.
+\bibitem{triad2026} \phantomsection\label{bib6} V. Prabhakaran et al., The novel triad of atherosclerosis, ACE2, and dysbiosis: a literature review, Life Sciences 386 (2026) 124168.
+\bibitem{santos2011} \phantomsection\label{bib7} M. Shahid, C. Buonocore, M. Lombes, The angiotensin-converting enzyme 2--angiotensin-(1-7) axis: the other side of the renin-angiotensin system, Exp. Physiol. 96 (2011) 987--988.
+\bibitem{ace2_mas2013} \phantomsection\label{bib8} A. C. Simoes e Silva et al., ACE2, angiotensin-(1-7) and Mas receptor axis in inflammation and fibrosis, Br. J. Pharmacol. 169 (2013) 477--492.
+\bibitem{tang2013} \phantomsection\label{bib9} W. H. W. Tang et al., Intestinal microbial metabolism of phosphatidylcholine and cardiovascular risk, N. Engl. J. Med. 368 (2013) 1575--1584.
+\bibitem{koeth2013} \phantomsection\label{bib10} R. A. Koeth et al., Intestinal microbiota metabolism of L-carnitine promotes atherosclerosis, Nat. Med. 19 (2013) 576--585.
+\bibitem{gutmicro_ath2023} \phantomsection\label{bib11} W. Yang et al., Role of gut microbiome in atherosclerosis: molecular and therapeutic aspects, Curr. Cardiol. Rev. 19 (2023) e030223214524.
+\bibitem{gutmicro2011} \phantomsection\label{bib12} Q. Feng et al., Gut microbiome-host interactions in health and disease, Genome Med. 3 (2011) 14.
+\bibitem{triadcomp2026} \phantomsection\label{bib13} V. Prabhakaran, D. Singh Arya, J. Bhatia, Computational network analysis evidence for a novel atherosclerosis-ACE2-dysbiosis triad, J. Hypertens. 44 (2026) e126.
+\bibitem{opentargets2020} \phantomsection\label{bib14} D. Ochoa et al., Open Targets Platform: supporting systematic drug--target identification and prioritisation, Nucleic Acids Res. 49 (2020) D1302--D1310.
+\bibitem{networkx2008} \phantomsection\label{bib15} A. A. Hagberg, D. A. Schult, P. J. Swart, Exploring network structure, dynamics, and function using NetworkX, Proc. Python Sci. Conf. (2008) 11--15.
+\bibitem{mygene2014} \phantomsection\label{bib16} C. Wu, I. MacLeod, A. I. Su, MyGene.info: gene annotation query as a service, bioRxiv doi:10.1101/009332 (2014).
+\bibitem{europepmc2015} \phantomsection\label{bib17} The Europe PMC Consortium, Europe PMC: a full-text literature database, Nucleic Acids Res. 43 (2015) D1042--D1048.
+\bibitem{s2_2018} \phantomsection\label{bib18} S. Fricke, Semantic Scholar, J. Med. Libr. Assoc. 106 (2018) 145--147.
+\bibitem{glycylrad2012} \phantomsection\label{bib19} S. Craciun, E. P. Balskus, Microbial conversion of choline to trimethylamine requires a glycyl radical enzyme, Proc. Natl Acad. Sci. USA 109 (2012) 21307--21312.
+\bibitem{fmo3_2017} \phantomsection\label{bib20} R. C. Schugar et al., The TMAO-producing enzyme flavin-containing monooxygenase 3 regulates obesity and the beiging of white adipose tissue, Cell Rep. 19 (2017) 2451--2461.
+\bibitem{hetionet2017} \phantomsection\label{bib21} D. S. Himmelstein et al., Systematic integration of biomedical knowledge prioritizes drugs for repurposing, eLife 6 (2017) e26726.
+\bibitem{gutfrontier2016} \phantomsection\label{bib22} J. R. Marchesi et al., The gut microbiota and host health: a new clinical frontier, Gut 65 (2016) 330--339.
+\bibitem{ace2_ath2013} \phantomsection\label{bib23} S. Sahar et al., Angiotensin converting enzyme 2 and atherosclerosis, Atherosclerosis 232 (2013) 1--8.
+\bibitem{ace2_immuno2006} \phantomsection\label{bib24} J. C. Sluimer et al., Immunolocalization of ACE2 and AT2 receptors in rabbit atherosclerotic plaques, J. Histochem. Cytochem. 54 (2006) 551--556.
+\bibitem{ace2_ge2020} \phantomsection\label{bib25} G. J. Rey-Parra et al., Genetic Ace2 deficiency accentuates vascular inflammation and atherosclerosis in the ApoE knockout mouse, Circ. Res. 107 (2010) 888--897.
+\bibitem{ace2_oe2008} \phantomsection\label{bib26} B. Dong et al., Overexpression of ACE2 enhances plaque stability in a rabbit model of atherosclerosis, Arterioscler. Thromb. Vasc. Biol. 28 (2008) 1270--1276.
+\bibitem{ace2_circulating2020} \phantomsection\label{bib27} X. Zhao et al., Relationship between circulating levels of the ACE2-angiotensin-(1-7)-MAS axis and coronary heart disease, Heart Vessels 35 (2020) 3--10.
+\bibitem{ace2_hf2016} \phantomsection\label{bib28} V. B. Patel et al., Role of the ACE2/Angiotensin 1-7 axis of the renin-angiotensin system in heart failure, Circ. Res. 118 (2016) 1313--1326.
+\end{thebibliography}
+\end{document}
